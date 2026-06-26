@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #333333;
+  background: #ffffff;
+}
+
+h1, h2, h3 {
+  color: #111111;
+}
+
+a {
+  color: inherit;
+}
+
+.label-uppercase {
+  font-family: var(--font-inter);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #767676;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #3a7d44;
+  color: #ffffff;
+  border-radius: 2px;
+  padding: 12px 28px;
+  font-family: var(--font-inter);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: none;
+  transition: background 150ms ease;
+}
+.btn-primary:hover {
+  background: #2e6437;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #3a7d44;
+  border: 1px solid #3a7d44;
+  border-radius: 2px;
+  padding: 11px 27px;
+  font-family: var(--font-inter);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background 150ms ease;
+}
+.btn-outline:hover {
+  background: #f0f7f4;
+}
+
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #1a1a1a;
+  border: 1px solid #1a1a1a;
+  border-radius: 2px;
+  padding: 10px 24px;
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background 150ms ease;
+}
+.btn-outline-dark:hover {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .hero-image-col {
+    display: none !important;
+  }
+  .hero-text-col {
+    flex: 0 0 100% !important;
+    text-align: center !important;
+    padding: 48px 24px !important;
+  }
+}
