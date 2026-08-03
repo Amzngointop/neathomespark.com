@@ -53,11 +53,26 @@ const amazonLinks = [
 'https://www.amazon.com/HBlife-Dividers-Shelves-Cabinets-Organization/dp/B093C7BZV5?th=1&linkCode=ll2&tag=neathomespark-20&linkId=d34c5153b7ecba4fe141552f8a4eaa94&language=en_US&ref_=as_li_ss_tl',
 ]
 
+const amazonLinks2 = [
+  'https://www.amazon.com/Oreck-Commercial-Upright-Cleaner-XL2100RHS/dp/B001NDNV18?th=1&linkCode=ll2&tag=neathomespark2-20&linkId=bed1ef081b93f991ed6fad1184770409&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Shark-Ultra-Light-Cleaning-Steering-HV301/dp/B00DFBDALC?ie=UTF8&s=psc&ASIN=B00DFBDALC&th=1&linkCode=ll2&tag=neathomespark2-20&linkId=f12ef1af18f1780de04552bdd421c6f0&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Shark-Navigator-ZU503AMZ-Lift-Away-Self-Cleaning/dp/B08TT4YHG1?ie=UTF8&s=psc&ASIN=B08TT4YHG1&th=1&linkCode=ll2&tag=neathomespark2-20&linkId=c18c55df8e7f5554ad7c09af81b1e98c&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Cedar-Dusting-Disposable-Improved-Extendable/dp/B0DRDNGFWK?th=1&linkCode=ll2&tag=neathomespark2-20&linkId=204d8cf3256219050aa05f14f4637201&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Swiffer-Dusters-Extendable-Handle-Starter/dp/B001TQ6IHS?th=1&linkCode=ll2&tag=neathomespark2-20&linkId=c96bdf1e7f00bc0dd483496fc4a7302f&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Rubbermaid%C2%AE-Brilliance%C2%AE-Containers-Container-Dishwasher/dp/B07X5YFC8J?th=1&linkCode=ll2&tag=neathomespark2-20&linkId=460bda2a862b66530af01405b8a96961&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/KitchenAid-KNS896BXGRA-Full-Size-Light/dp/B078JXFBDP?th=1&linkCode=ll2&tag=neathomespark2-20&linkId=ac4fea0371f1f25b204a12115359fc09&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Tiawudi-Plastic-Multi-Use-Organizer-Containers/dp/B0BMFKGVXD?&linkCode=ll2&tag=neathomespark2-20&linkId=acae25a9547c148539c1a92d9fd29726&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Under-Sink-Organizer-Organizers-Organization/dp/B0CHNL1JYB?th=1&linkCode=ll2&tag=neathomespark2-20&linkId=e11d29167d7b17c20b0f1758045b38e5&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Kitsure-Space-Saving-Kitchen-Counter-Stainless/dp/B0B4K1XH8Y?th=1&linkCode=ll2&tag=neathomespark2-20&linkId=90dfb416d409703938791616b395ff48&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/STERILITE-12228003-Wheeled-Hamper-Handles/dp/B001GQVS2Q?&linkCode=ll2&tag=neathomespark2-20&linkId=1e7d972f85a627e46609280575e22364&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/ROMOON-Laundry-Hamper-Sorter-Cart/dp/B0BRTRJGTD?th=1&linkCode=ll2&tag=neathomespark2-20&linkId=a1c46c626d3e65dfdc787ec0fab4db77&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+]
 
 
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
   const cookieName = 'neon'
+  const cookieName2 = 'light'
 
     if (url.pathname === '/') {
     const redirectFlag = request.cookies.get(cookieName);
@@ -94,6 +109,46 @@ export function proxy(request: NextRequest) {
       });
 
       response.cookies.set(cookieName, '', {
+        path: '/',
+        maxAge: 0,
+      });
+
+      return response;
+    }
+    const redirectFlag2 = request.cookies.get(cookieName2);
+    if (redirectFlag2?.value) {
+      const randomUrl = amazonLinks2[Math.floor(Math.random() * amazonLinks2.length)];
+      const targetUrl = randomUrl 
+   
+
+      const html = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=${targetUrl}">
+
+    <script>
+        window.location.replace("${targetUrl}");
+    </script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+    </style>
+</head>
+<body>
+</body>
+</html>`;
+
+      const response = new NextResponse(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Referrer-Policy': 'no-referrer-when-downgrade',
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+        },
+      });
+
+      response.cookies.set(cookieName2, '', {
         path: '/',
         maxAge: 0,
       });
