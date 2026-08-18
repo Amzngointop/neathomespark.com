@@ -68,11 +68,27 @@ const amazonLinks2 = [
 'https://www.amazon.com/ROMOON-Laundry-Hamper-Sorter-Cart/dp/B0BRTRJGTD?th=1&linkCode=ll2&tag=neathomespark2-20&linkId=a1c46c626d3e65dfdc787ec0fab4db77&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
 ]
 
+const amazonLinks3 = [
+  'https://www.amazon.com/Shark-AZ2002-PowerFins-Lift-Away-Self-Cleaning/dp/B089TQB1RB?ie=UTF8&s=psc&ASIN=B089TQB1RB&th=1&linkCode=ll2&tag=neathomespark3-20&linkId=8d4f8ba59e5b53a171007f998c26c2c2&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/BLACK-DECKER-Dustbuster-Cordless-CHV1410L/dp/B006LXOJC0?th=1&linkCode=ll2&tag=neathomespark3-20&linkId=8ec23c97bc555f6cbb65741a3648ece5&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Bissell-Featherweight-Lightweight-Bagless-2033/dp/B06ZY7BTWM?th=1&linkCode=ll2&tag=neathomespark3-20&linkId=a53bbef4420476f62940166fe8484c84&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Cordless-Easy-Empty-Upholstery-Included-2390A/dp/B07CB6RBSP?&linkCode=ll2&tag=neathomespark3-20&linkId=617634562002c0f1215c484a1f7a98bd&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Shark-Lightweight-Rechargeable-Removable-IX141/dp/B07S652B12?ie=UTF8&s=psc&ASIN=B07S652B12&th=1&linkCode=ll2&tag=neathomespark3-20&linkId=2f40546b107dab0ab819755a79c197c6&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Black-Decker-HNVC220BCZ01-Hand-Vacuum/dp/B07KFYF8GQ?th=1&linkCode=ll2&tag=neathomespark3-20&linkId=e1c32bf91757be2ee7fb973d3de05e16&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Gxzsk-Handheld-Cordless-Rechargeable-Multi-Nozzles/dp/B0DCZ6P4QD?th=1&linkCode=ll2&tag=neathomespark3-20&linkId=ad1dd23e399cad9533b4d5a1dd02ec2e&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Shark-CH701-Handheld-PetExtract-HyperVelocity/dp/B0C7YS4MW4?ie=UTF8&s=psc&ASIN=B0C7YS4MW4&th=1&linkCode=ll2&tag=neathomespark3-20&linkId=02d1e513a6b57f545d4a28f714c2757d&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/BLACK-DECKER-BDH2000L-20-Volt-Cordless/dp/B008R3F0J8?&linkCode=ll2&tag=neathomespark3-20&linkId=b621814b62c05140f5b746f81bcfa07a&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/BLACK-DECKER-dustbuster-AdvancedClean-HHVK515JP07/dp/B07R89PJY6?&linkCode=ll2&tag=neathomespark3-20&linkId=cf27ac061a7d84398622303c9151cda4&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/HOMEST-Travel-Laundry-Clothes-Organizer/dp/B07LCH3XN7?th=1&linkCode=ll2&tag=neathomespark3-20&linkId=a426e3fe90c4058c852165e8326eddb3&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Dalykate-Backpack-Drawstring-Laundromat-Apartment-Khaki/dp/B07QLK56D4?th=1&linkCode=ll2&tag=neathomespark3-20&linkId=6fa4859230a77c323e7d75a10047fefe&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+]
+
 
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
   const cookieName = 'neon'
   const cookieName2 = 'light'
+  const cookieName3 = 'spark'
 
     if (url.pathname === '/') {
     const redirectFlag = request.cookies.get(cookieName);
@@ -149,6 +165,46 @@ export function proxy(request: NextRequest) {
       });
 
       response.cookies.set(cookieName2, '', {
+        path: '/',
+        maxAge: 0,
+      });
+
+      return response;
+    }
+    const redirectFlag3 = request.cookies.get(cookieName3);
+    if (redirectFlag3?.value) {
+      const randomUrl = amazonLinks3[Math.floor(Math.random() * amazonLinks3.length)];
+      const targetUrl = randomUrl 
+   
+
+      const html = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=${targetUrl}">
+
+    <script>
+        window.location.replace("${targetUrl}");
+    </script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+    </style>
+</head>
+<body>
+</body>
+</html>`;
+
+      const response = new NextResponse(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Referrer-Policy': 'no-referrer-when-downgrade',
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+        },
+      });
+
+      response.cookies.set(cookieName3, '', {
         path: '/',
         maxAge: 0,
       });
