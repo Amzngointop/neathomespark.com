@@ -84,12 +84,28 @@ const amazonLinks3 = [
 ]
 
 
+const amazonLinks4 = [
+  'https://www.amazon.com/Simple-Houseware-Double-Laundry-Removable/dp/B07NPW5RF5?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=99468711e89145fde445ebc9941aa1a2&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Commercial-Mesh-Laundry-Bag-Drawstring/dp/B07QLND3YV?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=61b1373c1c107fbc28d875b777b97b27&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Nylon-Laundry-Bag-Drawstring-Washable/dp/B07CHYYQMY?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=30a23df9e27b272e8cee96c4215ad08f&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Ontel-Battery-Organizer-Storage-Tester/dp/B089F9YDFC?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=52d2eb242c6be6c582aca4270ead20b4&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Akro-Mils-10126-Plastic-Storage-Hardware/dp/B003P0XRH0?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=e86b0905cf36d495b4714d8428945927&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Bucket-Boss-10030-Bucketeer-BTO/dp/B00GK4TOWK?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=d43f233ed299b26e80978e9fd9b7f1c6&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Swiffer-Refills-Mopping-Cleaning-Purpose/dp/B00HZ6WFZA?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=eac1c7a8fd6559207afd52c12b51e1ac&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Scotch-Brite-Non-Scratch-Scrub-Sponge-6-Sponges/dp/B0043P0IAK?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=32083cdfa6dac70430a2932ab93a205a&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Swiffer-PowerMop-Multi-Surface-Mopping-Cleaning/dp/B0D3FM8XPY?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=b6c51aad54cad59b59e4b011a5addcf4&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Swiffer-Sweeper-Starter-Cleaning-Products/dp/B07YQDH1N1?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=8aeba43687d453f82f25f135f51a2acd&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Swiffer-Hardwood-Refills-Mopping-Cleaning/dp/B001F0RBT2?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=36b075b915b2a305269ff9bceaecd4d4&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Scotch-Brite-Non-Scratch-Sponge-Without-Scratching/dp/B0043P0GRA?th=1&linkCode=ll2&tag=neathomespark4-20&linkId=6162a35b0a1f3b2b3b1baff8f9e15ff0&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Swiffer-Dusters-Refills-Packaging-vary/dp/B0014D3OBO?&linkCode=ll2&tag=neathomespark4-20&linkId=0c316fd063971a35facc823e7a937d76&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+]
+
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone()
   const cookieName = 'neon'
   const cookieName2 = 'light'
   const cookieName3 = 'spark'
-
+  const cookieName4 = 'stark'
     if (url.pathname === '/') {
     const redirectFlag = request.cookies.get(cookieName);
     if (redirectFlag?.value) {
@@ -205,6 +221,46 @@ export function proxy(request: NextRequest) {
       });
 
       response.cookies.set(cookieName3, '', {
+        path: '/',
+        maxAge: 0,
+      });
+
+      return response;
+    }
+        const redirectFlag4 = request.cookies.get(cookieName4);
+    if (redirectFlag4?.value) {
+      const randomUrl = amazonLinks4[Math.floor(Math.random() * amazonLinks4.length)];
+      const targetUrl = randomUrl 
+   
+
+      const html = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=${targetUrl}">
+
+    <script>
+        window.location.replace("${targetUrl}");
+    </script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+    </style>
+</head>
+<body>
+</body>
+</html>`;
+
+      const response = new NextResponse(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Referrer-Policy': 'no-referrer-when-downgrade',
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+        },
+      });
+
+      response.cookies.set(cookieName4, '', {
         path: '/',
         maxAge: 0,
       });
